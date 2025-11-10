@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpaceX Predictive Launch Readiness Score</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-icon">🚀</div>
+                <h1>SpaceX Predictive Launch Readiness Score</h1>
+                <p class="hero-subtitle">Real-time predictive analytics for upcoming SpaceX launches</p>
+                <div class="current-time" id="currentTime"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Stats Cards -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-value" id="totalLaunches">0</div>
+                    <div class="stat-label">Total Upcoming Launches</div>
+                </div>
+                <div class="stat-card stat-go">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-value" id="goLaunches">0</div>
+                    <div class="stat-label">Predicted GO</div>
+                </div>
+                <div class="stat-card stat-nogo">
+                    <div class="stat-icon">❌</div>
+                    <div class="stat-value" id="nogoLaunches">0</div>
+                    <div class="stat-label">Predicted NO-GO</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-value" id="avgScore">0%</div>
+                    <div class="stat-label">Average Readiness Score</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Countdown to Next Launch -->
+    <section class="countdown-section">
+        <div class="container">
+            <div class="countdown-card">
+                <h3>Next Launch Countdown</h3>
+                <div class="countdown" id="countdown">
+                    <div class="countdown-item">
+                        <span class="countdown-value" id="days">0</span>
+                        <span class="countdown-label">Days</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-value" id="hours">0</span>
+                        <span class="countdown-label">Hours</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-value" id="minutes">0</span>
+                        <span class="countdown-label">Minutes</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-value" id="seconds">0</span>
+                        <span class="countdown-label">Seconds</span>
+                    </div>
+                </div>
+                <div class="next-launch-info" id="nextLaunchInfo"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters and Controls -->
+    <section class="controls-section">
+        <div class="container">
+            <div class="controls-wrapper">
+                <div class="search-box">
+                    <input type="text" id="searchInput" class="form-control" placeholder="🔍 Search missions...">
+                </div>
+                <div class="filter-controls">
+                    <select id="rocketFilter" class="form-control">
+                        <option value="all">All Rockets</option>
+                        <option value="Falcon 9">Falcon 9</option>
+                        <option value="Falcon Heavy">Falcon Heavy</option>
+                    </select>
+                    <select id="siteFilter" class="form-control">
+                        <option value="all">All Launch Sites</option>
+                        <option value="CCAFS SLC-40">CCAFS SLC-40</option>
+                        <option value="Kennedy LC-39A">Kennedy LC-39A</option>
+                        <option value="VAFB SLC-4E">VAFB SLC-4E</option>
+                    </select>
+                    <select id="predictionFilter" class="form-control">
+                        <option value="all">All Predictions</option>
+                        <option value="GO">GO</option>
+                        <option value="NO-GO">NO-GO</option>
+                    </select>
+                    <select id="sortBy" class="form-control">
+                        <option value="date">Sort by Date</option>
+                        <option value="score">Sort by Score</option>
+                        <option value="name">Sort by Name</option>
+                    </select>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn--secondary" id="refreshBtn">🔄 Refresh</button>
+                    <button class="btn btn--secondary" id="exportBtn">📥 Export CSV</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Launches Table -->
+    <section class="launches-section">
+        <div class="container">
+            <h2>Upcoming Launches</h2>
+            <div class="table-wrapper">
+                <table class="launches-table">
+                    <thead>
+                        <tr>
+                            <th>Mission</th>
+                            <th>Launch Date &amp; Time</th>
+                            <th>Rocket</th>
+                            <th>Launch Site</th>
+                            <th>Readiness Score</th>
+                            <th>GO Probability</th>
+                            <th>Prediction</th>
+                            <th>Confidence</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="launchesTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Visualizations -->
+    <section class="charts-section">
+        <div class="container">
+            <h2>Data Visualizations</h2>
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3>Readiness Scores by Mission</h3>
+                    <div class="chart-container">
+                        <canvas id="scoresChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h3>GO vs NO-GO Distribution</h3>
+                    <div class="chart-container">
+                        <canvas id="predictionChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card chart-card-wide">
+                    <h3>Feature Importance</h3>
+                    <div class="chart-container">
+                        <canvas id="featureChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="container">
+            <h2>About the Prediction System</h2>
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>🤖 Machine Learning Model</h3>
+                    <p><strong>Algorithm:</strong> Gradient Boosting Classifier</p>
+                    <p><strong>Accuracy:</strong> 89.0%</p>
+                    <p><strong>Training Samples:</strong> 500 historical launches</p>
+                    <p class="about-description">
+                        Our predictive model analyzes multiple environmental and technical factors to determine the likelihood of a successful launch versus a scrub or delay.
+                    </p>
+                </div>
+                <div class="about-card">
+                    <h3>📡 Data Sources</h3>
+                    <ul class="data-sources">
+                        <li><strong>SpaceX API:</strong> Launch schedules, rocket specifications, and mission details</li>
+                        <li><strong>Weather API:</strong> Real-time meteorological data for launch sites</li>
+                        <li><strong>Historical Dataset:</strong> 500+ past launches with outcomes and conditions</li>
+                    </ul>
+                </div>
+                <div class="about-card">
+                    <h3>🎯 Key Features</h3>
+                    <ul class="features-list">
+                        <li><span class="feature-importance">29.3%</span> Precipitation</li>
+                        <li><span class="feature-importance">26.9%</span> Lightning Risk</li>
+                        <li><span class="feature-importance">17.1%</span> Wind Shear</li>
+                        <li><span class="feature-importance">12.8%</span> Wind Speed</li>
+                        <li><span class="feature-importance">6.6%</span> Cloud Cover</li>
+                        <li><span class="feature-importance">7.3%</span> Other Factors</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Launch Details Modal -->
+    <div class="modal" id="launchModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-body" id="modalBody">
+                <!-- Content will be dynamically inserted -->
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
